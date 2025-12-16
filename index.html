@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unique Calculator</title>
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #1d2671, #c33764);
+    }
+
+    .calculator {
+        width: 320px;
+        padding: 20px;
+        border-radius: 20px;
+        backdrop-filter: blur(15px);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .display {
+        height: 70px;
+        background: rgba(0,0,0,0.3);
+        color: #fff;
+        font-size: 2rem;
+        border-radius: 12px;
+        text-align: right;
+        padding: 15px;
+        overflow-x: auto;
+        margin-bottom: 15px;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    button {
+        height: 55px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        background: rgba(255,255,255,0.2);
+        color: #fff;
+        transition: 0.2s ease;
+    }
+
+    button:hover {
+        background: rgba(255,255,255,0.35);
+        transform: scale(1.05);
+    }
+
+    .operator {
+        background: #ff9800;
+    }
+
+    .operator:hover {
+        background: #ffb74d;
+    }
+
+    .equal {
+        grid-column: span 2;
+        background: #4caf50;
+    }
+
+    .clear {
+        background: #f44336;
+    }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <div id="display" class="display">0</div>
+
+    <div class="buttons">
+        <button class="clear">C</button>
+        <button>(</button>
+        <button>)</button>
+        <button class="operator">÷</button>
+
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="operator">×</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="operator">−</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button class="operator">+</button>
+
+        <button>0</button>
+        <button>.</button>
+        <button class="equal">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById("display");
+    const buttons = document.querySelectorAll("button");
+
+    buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            let value = btn.innerText;
+
+            if (value === "C") {
+                display.innerText = "0";
+            } 
+            else if (value === "=") {
+                try {
+                    display.innerText = eval(
+                        display.innerText
+                        .replace(/×/g, "*")
+                        .replace(/÷/g, "/")
+                        .replace(/−/g, "-")
+                    );
+                } catch {
+                    display.innerText = "Error";
+                }
+            } 
+            else {
+                if (display.innerText === "0") {
+                    display.innerText = value;
+                } else {
+                    display.innerText += value;
+                }
+            }
+        });
+    });
+
+    // Keyboard Support
+    document.addEventListener("keydown", e => {
+        const key = e.key;
+        if ("0123456789+-*/().".includes(key)) {
+            display.innerText += key;
+        }
+        if (key === "Enter") {
+            display.innerText = eval(display.innerText);
+        }
+        if (key === "Backspace") {
+            display.innerText = display.innerText.slice(0, -1) || "0";
+        }
+    });
+</script>
+
+</body>
+</html>
